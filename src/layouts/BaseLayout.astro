@@ -1,0 +1,83 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { topics } from '../data/topics';
+
+const { title, description = 'Learn to write clear, concise prompts, control AI costs, and validate your results. A practical guide to effective prompting.' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const home = base;
+const current = Astro.url.pathname.replace(/\/$/, '');
+const links = [
+  { title: 'Home', href: home },
+  ...topics.map((topic) => ({ title: topic.title, href: `${base}${topic.slug}/` })),
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fafbf8" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <title>{title ? `${title} | Your Guide to Effective Prompting` : 'Your Guide to Effective Prompting'}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={home} aria-label="Your Guide to Effective Prompting home">
+          <span class="brand-mark"><Icon name="terminal" size={23} /></span>
+          <span>Your Guide to<br /><strong>Effective Prompting<span class="brand-dot">.</span></strong></span>
+        </a>
+        <nav aria-label="Main navigation">
+          {links.map((link) => (
+            <a href={link.href} aria-current={current === link.href.replace(/\/$/, '') ? 'page' : undefined}>{link.title}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="container footer-inner">
+        <a class="footer-brand" href={home}><Icon name="terminal" size={18} /> A little clarity goes a long way.</a>
+        <p>Built for curious minds. Designed for better prompts.</p>
+        <a href={`${base}about/`}>About this site <span aria-hidden="true">&nearr;</span></a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip-link { position: absolute; top: -80px; left: 20px; z-index: 20; padding: 12px 20px; background: var(--blue); color: white; }
+  .skip-link:focus { top: 10px; }
+  .site-header { border-bottom: 1px solid var(--line); background: #ffffffb3; }
+  .header-inner { min-height: 100px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+  .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; font-size: .72rem; line-height: 1.65; }
+  .brand strong { font-family: 'Manrope', sans-serif; font-size: .93rem; font-weight: 800; letter-spacing: -.035em; }
+  .brand-dot { color: var(--blue); }
+  .brand-mark { display: grid; place-items: center; background: var(--blue); color: var(--lime); width: 41px; height: 41px; border-radius: 11px; }
+  nav { display: flex; align-items: center; flex-wrap: wrap; column-gap: 22px; row-gap: 4px; }
+  nav a { position: relative; font-size: .73rem; font-weight: 550; color: #566071; padding-block: 12px; }
+  nav a:hover, nav a[aria-current] { color: var(--blue); }
+  nav a[aria-current]::after { content: ''; position: absolute; height: 3px; background: var(--blue); bottom: 1px; left: 0; right: 0; border-radius: 3px; }
+  footer { border-top: 1px solid var(--line); margin-top: 68px; }
+  .footer-inner { min-height: 89px; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: .68rem; color: var(--muted); }
+  .footer-brand { display: flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 600; }
+  .footer-brand svg { color: var(--blue); }
+  .footer-inner > a:last-child { white-space: nowrap; }
+  .footer-inner > a:last-child:hover { color: var(--blue); }
+  @media (max-width: 1100px) { .header-inner { flex-wrap: wrap; gap: 10px; padding-block: 20px 10px; } nav { width: 100%; justify-content: space-between; column-gap: 16px; } }
+  @media (max-width: 700px) {
+    .header-inner { padding-top: 18px; }
+    nav { justify-content: flex-start; gap: 2px 18px; }
+    nav a { font-size: .72rem; padding-block: 9px; }
+    .footer-inner { align-items: flex-start; flex-direction: column; padding-block: 24px; gap: 15px; }
+    footer { margin-top: 44px; }
+  }
+</style>
