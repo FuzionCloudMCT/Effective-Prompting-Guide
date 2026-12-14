@@ -8,8 +8,6 @@ export const topics = [
     eyebrow: '01 / THE BUILDING BLOCKS',
     intro: 'A useful prompt makes the job clear. Tell the model what to do, supply the context it needs, and describe what a good answer looks like.',
     takeaway: 'Task + relevant context + constraints + output format',
-    example: 'Summarize the meeting notes below for the project team. List decisions, owners, and next steps in a table. Flag missing owners instead of guessing.',
-    upcoming: 'Annotated prompts, reusable patterns, and ways to add just enough context.',
   },
   {
     slug: 'cost-control',
@@ -20,8 +18,6 @@ export const topics = [
     eyebrow: '02 / LESS WASTE, MORE VALUE',
     intro: 'For token-priced APIs, both the text you send and the answer you receive can affect cost. Clear requests and explicit output limits help you manage usage without sacrificing necessary detail.',
     takeaway: 'Optimize for the shortest prompt that still gets the job done.',
-    example: 'Using the product brief below, write three feature bullets for a small-business audience. Keep each bullet under 20 words. Use only facts from the brief.',
-    upcoming: 'Token basics, response budgets, and practical cost-control examples.',
   },
   {
     slug: 'hallucinations-and-result-validation',
@@ -32,8 +28,6 @@ export const topics = [
     eyebrow: '03 / A HEALTHY DOSE OF SKEPTICISM',
     intro: 'AI can produce plausible statements that are incorrect or unsupported. A clear prompt helps, but it does not guarantee accuracy. Validate important claims against reliable sources.',
     takeaway: 'A confident answer is not the same as a verified answer.',
-    example: 'Answer using only the supplied policy. Quote the passage supporting each answer. If the policy does not cover a question, say so. Do not invent a policy or citation.',
-    upcoming: 'Common failure modes, source checks, and a repeatable validation checklist.',
   },
   {
     slug: 'about',
@@ -42,9 +36,7 @@ export const topics = [
     description: 'A practical, approachable guide to making your work with AI more intentional.',
     icon: 'terminal',
     eyebrow: 'A SMALL GUIDE TO A USEFUL SKILL',
-    intro: 'Your Guide to Effective Prompting is a learning space for anyone getting started with AI. The focus is simple: communicate clearly, use resources thoughtfully, and check the results.',
+    intro: 'Your Guide to Effective Prompting is a courtesy demo provided by Fuzion Clooud Training. It is a small, approachable space to explore clearer instructions, thoughtful AI usage, and responsible result validation.',
     takeaway: 'Be clear. Be intentional. Stay curious.',
-    example: 'This is the first version of the site. The navigation and learning paths are in place; deeper lessons and practical exercises will be added next.',
-    upcoming: 'More examples, detailed lessons, and supporting references as the guide grows.',
   },
 ] as const;

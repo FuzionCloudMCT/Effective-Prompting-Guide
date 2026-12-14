@@ -1,0 +1,33 @@
+---
+interface Props {
+  sources: { title: string; url: string; note: string }[];
+}
+
+const { sources } = Astro.props;
+---
+<section class="reading" aria-labelledby="reading-title">
+  <h2 id="reading-title">Sources &amp; further reading</h2>
+  <p class="reading-intro">Primary documentation behind this lesson, with a reason to explore each resource.</p>
+  <ol>
+    {sources.map((source, index) => (
+      <li id={`source-${index + 1}`}>
+        <a href={source.url}>{source.title} <span aria-hidden="true">&nearr;</span></a>
+        <p>{source.note}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="reviewed">Sources reviewed December 14, 2026. Features, availability, and pricing can change.</p>
+</section>
+
+<style>
+  .reading { padding-top: 30px; border-top: 1px solid var(--line); }
+  .reading h2 { font-size: 1.3rem; letter-spacing: -.03em; }
+  .reading-intro, li p { font-size: .82rem; color: var(--muted); line-height: 1.8; margin-top: 9px; }
+  ol { padding-left: 22px; display: grid; gap: 20px; margin-block: 24px; }
+  li { padding-left: 6px; scroll-margin-top: 24px; font-size: .83rem; }
+  li::marker { color: var(--blue); font-weight: 600; }
+  li a { color: var(--blue); font-weight: 600; line-height: 1.7; overflow-wrap: anywhere; }
+  li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  li p { margin-top: 4px; }
+  .reviewed { font-size: .68rem; color: var(--muted); line-height: 1.7; }
+</style>

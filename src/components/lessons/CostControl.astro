@@ -1,0 +1,85 @@
+---
+interface Props {}
+
+import FurtherReading from '../FurtherReading.astro';
+
+const compactedContext = `Goal: Publish a short launch update for the delivery team.
+Decisions: Use three bullets; do not promise a release date.
+Current facts: Sign-in is complete; accessibility review is blocked.
+Open item: Jordan is requesting test accounts; no deadline confirmed.
+Source: Approved meeting notes, revision 3. Reopen for exact wording.
+Next task: Draft the update in no more than 100 words.`;
+const sources = [
+  {
+    title: 'OpenAI: Conversation state',
+    url: 'https://developers.openai.com/api/docs/guides/conversation-state',
+    note: 'Explains how conversation history becomes model input and why previous input tokens are still billed when chaining response IDs.',
+  },
+  {
+    title: 'OpenAI: Compaction',
+    url: 'https://developers.openai.com/api/docs/guides/compaction',
+    note: 'Describes reducing context size while carrying forward the state needed for later turns.',
+  },
+  {
+    title: 'OpenAI: Prompt caching',
+    url: 'https://developers.openai.com/api/docs/guides/prompt-caching',
+    note: 'Explains prefix reuse, discounted cached-input rates, and why a session does not guarantee a cache hit.',
+  },
+  {
+    title: 'GitHub: Models and pricing for GitHub Copilot',
+    url: 'https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing',
+    note: 'Lists current model-specific input, cached-input, cache-write, and output rates and explains AI credit billing.',
+  },
+  {
+    title: 'GitHub: Choosing a model in the Copilot app',
+    url: 'https://docs.github.com/en/copilot/how-tos/github-copilot-app/choose-a-model',
+    note: 'Shows how to select a model or Copilot Fusion and adjust available effort and context options for a task.',
+  },
+];
+---
+<section>
+  <h2>Your short follow-up may carry a long history.</h2>
+  <p>In a multi-turn AI conversation, earlier messages, attached material, and tool results may be included in the next model request. Resending a whole document for every small question makes that same material part of the input repeatedly. As history grows, the input can grow too. OpenAI explicitly notes that earlier input in a response chain is still billed even when you pass a previous response ID instead of uploading the text again. <a class="citation" href="#source-1" aria-label="Source 1">[1]</a></p>
+  <p>A context window is a capacity limit, not a free allowance. In token-priced systems, keep track of the context the model actually receives, not just the sentence you typed. Copilot also meters model usage, with costs depending on the model and token categories. <a class="citation" href="#source-4" aria-label="Source 4">[4]</a></p>
+</section>
+<section>
+  <h2>A small example of repeated context</h2>
+  <p>Imagine five independent requests that each include the same background material. Here is the carried background input alone:</p>
+  <div class="table-wrap">
+    <table>
+      <caption>Illustrative token counts, not measured usage or a price estimate</caption>
+      <thead><tr><th scope="col">Approach</th><th scope="col">Background per request</th><th scope="col">Across five requests</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Full background</th><td>10,000 tokens</td><td>50,000 tokens</td></tr>
+        <tr><th scope="row">Relevant, verified summary</th><td>1,000 tokens</td><td>5,000 tokens</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>That is 45,000 fewer background input tokens. It is <strong>not</strong> a promise of 90% off the bill: new instructions, responses, summary generation, caching, reasoning, and other metered work are outside this example. Removing context also helps only if the task still succeeds.</p>
+</section>
+<section>
+  <h2>Compact the history, not the requirements.</h2>
+  <p><strong>Compaction</strong> replaces a long history with a smaller representation of the state needed to continue. Depending on the tool, that can be a readable summary or a provider-managed representation. It can reduce later input usage and help long conversations stay within context limits. The compaction step itself may consume tokens, so judge the savings over subsequent turns. <a class="citation" href="#source-2" aria-label="Source 2">[2]</a></p>
+  <p>For a manual handoff, preserve the objective, decisions, hard constraints, unresolved questions, and references to authoritative material. Check the summary against the originals. Do not discard exact source wording when legal, medical, financial, or technical details depend on it.</p>
+  <div class="code-example good-example">
+    <h3 class="code-label">A compact handoff <span>Example, not an API payload</span></h3>
+    <pre tabindex="0" aria-label="Example compacted context"><code>{compactedContext}</code></pre>
+  </div>
+  <p><strong>Compaction is not caching.</strong> Compaction changes the context representation. Prompt caching reuses processing for matching prefixes and may apply a reduced rate; it does not mean all repeated context is free. Rewriting an otherwise reusable prefix can reduce cache hits, so use your tool's supported compaction workflow and compare actual usage. <a class="citation" href="#source-2" aria-label="Source 2">[2]</a> <a class="citation" href="#source-3" aria-label="Source 3">[3]</a></p>
+</section>
+<section>
+  <h2>Match the model to the job.</h2>
+  <p>Models have different input and output prices, caching arrangements, and sometimes long-context tiers. A fast, lower-cost model may be enough for a short classification task; a difficult debugging or reasoning task may justify a more capable model. Compare a representative task and validate the result rather than assuming either "cheapest" or "largest" is always best. Check the current pricing table instead of relying on a remembered rate. <a class="citation" href="#source-4" aria-label="Source 4">[4]</a></p>
+  <p>The <strong>GitHub Copilot app</strong> helps you make this choice through its model picker. You can select an available model directly and, where offered, adjust reasoning effort or context size. Copilot Fusion can select models and execution patterns for the task; its effort options let you balance everyday work against more demanding tasks. Available options depend on your version, plan, and policies. Automated selection is not a guarantee of the lowest possible bill. <a class="citation" href="#source-5" aria-label="Source 5">[5]</a></p>
+</section>
+<aside class="lesson-callout">
+  <h2>A practical cost-control routine</h2>
+  <ul>
+    <li>Attach the relevant excerpt instead of an unrelated document collection.</li>
+    <li>Request the output you need: a short table, a targeted patch, or a few bullets.</li>
+    <li>Start a new conversation for an unrelated task; carry over only verified essentials.</li>
+    <li>Compact long work using the supported workflow, and check that constraints survived.</li>
+    <li>Review actual usage and plan budgets; check quality before choosing a cheaper model.</li>
+  </ul>
+</aside>
+<FurtherReading sources={sources} />

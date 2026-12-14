@@ -1,0 +1,62 @@
+---
+interface Props {}
+
+import FurtherReading from '../FurtherReading.astro';
+
+const ineffective = `Help me with this project. Make it better.`;
+const effective = `Task: Write a project update for the delivery team.
+Source: Use only the meeting notes below.
+Scope: Cover progress, blockers, and next steps.
+Output: Three bullets, no more than 100 words total.
+If an owner or deadline is missing, mark it "not stated".
+
+<meeting_notes>
+The sign-in screen is complete.
+Accessibility review is blocked until test accounts arrive.
+Next step: Jordan will request the accounts.
+</meeting_notes>`;
+const sources = [
+  {
+    title: 'OpenAI: Best practices for prompt engineering',
+    url: 'https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api',
+    note: 'Supports specific objectives, explicit output formats, clear source boundaries, and removing imprecise filler.',
+  },
+  {
+    title: 'GitHub: Prompt engineering for GitHub Copilot',
+    url: 'https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering',
+    note: 'Explains how to avoid ambiguity, provide relevant context, break down large tasks, and validate the output.',
+  },
+];
+---
+<section>
+  <h2>Give the model a job, not a guessing game.</h2>
+  <p>A vague request leaves the model to infer the audience, the goal, the boundaries, and the format. "Make it better" might produce a rewrite when you wanted a risk assessment. Defining the objective and scope makes success easier to recognize and reduces avoidable back-and-forth. <a class="citation" href="#source-2" aria-label="Source 2">[2]</a></p>
+  <p><strong>Concise means no unnecessary words, not no useful detail.</strong> A five-word request can be too vague; a longer, well-scoped prompt can be more efficient overall. Keep the facts, examples, and constraints the model needs. Remove repetition and fuzzy instructions such as "fairly short." <a class="citation" href="#source-1" aria-label="Source 1">[1]</a></p>
+</section>
+<section>
+  <h2>Four building blocks to include</h2>
+  <dl class="building-blocks">
+    <div><dt>Objective</dt><dd>Name the action and audience: summarize the notes for the delivery team.</dd></div>
+    <div><dt>Context &amp; sources</dt><dd>Supply the relevant material and identify what the answer may rely on.</dd></div>
+    <div><dt>Scope &amp; constraints</dt><dd>State what belongs in the answer, what does not, and how to handle missing information.</dd></div>
+    <div><dt>Output &amp; success</dt><dd>Specify a useful format and length so you can check whether the result meets the request.</dd></div>
+  </dl>
+</section>
+<section>
+  <h2>Same intention. Much clearer instructions.</h2>
+  <p>These are prompt examples, displayed as code for easy comparison. The improved version is longer than the vague one because it includes necessary context, not filler.</p>
+  <div class="code-example">
+    <h3 class="code-label">Ineffective prompt <span>Too many assumptions</span></h3>
+    <pre tabindex="0" aria-label="Ineffective prompt"><code>{ineffective}</code></pre>
+  </div>
+  <div class="code-example good-example">
+    <h3 class="code-label">Improved prompt <span>Scoped and checkable</span></h3>
+    <pre tabindex="0" aria-label="Improved prompt"><code>{effective}</code></pre>
+  </div>
+  <p>The second prompt defines the job, limits the evidence, names the topics, and sets a response budget. It also gives the model a safe alternative to guessing. Clear instructions and separated source text follow the approaches recommended by OpenAI and GitHub. <a class="citation" href="#source-1" aria-label="Source 1">[1]</a> <a class="citation" href="#source-2" aria-label="Source 2">[2]</a></p>
+</section>
+<aside class="lesson-callout">
+  <h2>One last check before you send</h2>
+  <p>Could another person tell what to produce, what information to use, and when the task is done? If not, clarify those points first. Then review the actual answer; a good prompt is not a guarantee of a correct result.</p>
+</aside>
+<FurtherReading sources={sources} />

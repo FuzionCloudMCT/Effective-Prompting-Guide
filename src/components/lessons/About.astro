@@ -1,0 +1,30 @@
+---
+interface Props {}
+
+import Icon from '../Icon.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+<section>
+  <h2>A small demo. Practical skills to take away.</h2>
+  <p>This site is a courtesy demo provided by <strong>Fuzion Clooud Training</strong>. It introduces the basics of working intentionally with AI: define the task, include the context that matters, manage usage, and validate the results.</p>
+  <p>You do not need a technical background to start. Explore the lessons at your own pace, adapt the examples to your work, and keep a healthy habit of checking what AI produces.</p>
+</section>
+<section class="training-card">
+  <p class="eyebrow">KEEP LEARNING</p>
+  <h2>Visit Fuzion Clooud Training</h2>
+  <p>Find out more about training at the provider's website.</p>
+  <a class="button button-primary" href="https://pro.fuzioncloud.com">Visit pro.fuzioncloud.com <Icon name="arrow" size={18} /></a>
+</section>
+<section>
+  <h2>How to use this guide</h2>
+  <ul>
+    <li><a href={`${base}prompt-anatomy/`}>Prompt Anatomy</a> helps you turn a vague request into a clear, scoped objective.</li>
+    <li><a href={`${base}cost-control/`}>Cost Control</a> explains context, compaction, and choosing a model for the task.</li>
+    <li><a href={`${base}hallucinations-and-result-validation/`}>Hallucinations and Result Validation</a> shows why evidence and human review matter.</li>
+  </ul>
+</section>
+<aside class="lesson-callout">
+  <h2>A note on the examples</h2>
+  <p>The prompts, policy, and risk scenarios are educational illustrations. They are not legal, medical, or financial advice. This demo is not an official product guide or an endorsement by the vendors cited. Product capabilities and pricing change; follow the linked primary documentation for current details.</p>
+</aside>

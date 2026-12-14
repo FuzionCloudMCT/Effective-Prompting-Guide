@@ -1,0 +1,91 @@
+---
+interface Props {}
+
+import { Image } from 'astro:assets';
+import humanReview from '../../assets/human-review.svg';
+import FurtherReading from '../FurtherReading.astro';
+
+const groundedPrompt = `Task: Explain the refund deadline in the supplied policy.
+Scope: This policy only; do not apply rules from other organizations.
+Evidence: Cite the section and quote the exact supporting sentence.
+Missing detail: Say "not stated in this policy" rather than infer.
+Conflicting versions: Flag the conflict and ask which version governs.
+Output: Answer, supporting quote, and any uncertainty.
+
+<policy id="demo-refunds" version="1">
+Section 2: Refund requests must be received within 14 calendar
+days of purchase.
+</policy>`;
+const sources = [
+  {
+    title: 'NIST: Generative Artificial Intelligence Profile (AI 600-1)',
+    url: 'https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence',
+    note: 'Section 2.2 describes confabulation, including false citations and potential healthcare harm. The profile provides a broader framework for managing generative AI risks.',
+  },
+  {
+    title: 'GitHub: Review AI-generated code',
+    url: 'https://docs.github.com/en/copilot/tutorials/review-ai-generated-code',
+    note: 'Supports human oversight, functional tests, dependency checks, and checking for hallucinated APIs or ignored constraints.',
+  },
+  {
+    title: 'Microsoft Learn: Prompt engineering techniques',
+    url: 'https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering',
+    note: 'Explains grounding in supplied material, source-supported output, and checking claims. Model-specific techniques do not apply equally to every model.',
+  },
+];
+---
+<section>
+  <h2>Plausible is not the same as true.</h2>
+  <p>A hallucination is an answer that sounds convincing but is incorrect, unsupported, or invented. It may include a perfectly formatted citation that does not exist. NIST calls this <em>confabulation</em> and identifies it as a risk precisely because confident language can lead people to trust and act on false information. <a class="citation" href="#source-1" aria-label="Source 1">[1]</a></p>
+  <p>Not every AI mistake is a hallucination: a calculation error or an ignored instruction can also produce a bad result. The practical rule is the same: verify the parts that matter before using the output.</p>
+</section>
+<figure class="review-illustration">
+  <Image src={humanReview} alt="A person reviews an AI draft on a laptop and checks it against a trusted source, with a green check mark and a small plant nearby." />
+  <figcaption>AI drafts. People verify. Only reviewed work moves forward. Original illustration for this guide.</figcaption>
+</figure>
+<section>
+  <h2>What could go seriously wrong?</h2>
+  <p>The following are illustrative risk scenarios, not reports about particular people or incidents. They apply NIST's warnings about false content and GitHub's guidance on AI-generated code. <a class="citation" href="#source-1" aria-label="Source 1">[1]</a> <a class="citation" href="#source-2" aria-label="Source 2">[2]</a></p>
+  <div class="risk-list">
+    <section>
+      <h3>A fabricated legal authority</h3>
+      <p>An assistant invents a court case or misquotes a filing deadline. An unchecked draft could mislead a client or cause a missed deadline.</p>
+      <p><strong>Human check:</strong> A qualified legal professional must open the original authority, verify that it exists and supports the claim, and confirm jurisdiction and current rules.</p>
+    </section>
+    <section>
+      <h3>A dangerous clinical summary</h3>
+      <p>A summary omits a documented allergy or adds an unsupported diagnosis. A fluent paragraph can conceal a clinically important error.</p>
+      <p><strong>Human check:</strong> A qualified clinician must reconcile it with the original patient record and appropriate clinical references. Do not use a general AI answer as a substitute for clinical judgment.</p>
+    </section>
+    <section>
+      <h3>A convincing but unsafe code change</h3>
+      <p>A proposed fix calls a nonexistent library API, invents a package name, or removes an authorization check to make a test pass. The result could fail in production or expose protected data.</p>
+      <p><strong>Human check:</strong> Verify the installed library version and official API, inspect dependencies, review authorization behavior, and run tests that cover rejected as well as permitted actions.</p>
+    </section>
+  </div>
+</section>
+<section>
+  <h2>Reduce errors with scope and trusted sources.</h2>
+  <p>"What is the refund policy?" invites the model to fill gaps with general patterns. "Use only this version of our refund policy, quote the relevant section, and flag anything missing" gives it a boundary and a way to abstain. Supply approved documents, relevant excerpts, version dates, and official references rather than asking it to rely on memory. Grounding and source-linked output can reduce unsupported answers. <a class="citation" href="#source-3" aria-label="Source 3">[3]</a></p>
+  <div class="code-example good-example">
+    <h3 class="code-label">A grounded request <span>Fictional policy example</span></h3>
+    <pre tabindex="0" aria-label="Prompt grounded in a supplied policy"><code>{groundedPrompt}</code></pre>
+  </div>
+  <p>A checkable answer would identify <strong>14 calendar days</strong> and quote Section 2. If asked whether a refund after 20 days is possible, the model should not invent an exception. A reviewer must still check the quoted text and whether this policy is current and applicable.</p>
+  <aside class="lesson-callout">
+    <h3>Risk reduction, not an error-proof switch</h3>
+    <p>Scope and reliable sources help prevent avoidable mistakes, but the model can still misread the source, overlook an exception, or cite the wrong passage. Even a real citation may not support the claim. Asking the same model "are you sure?" is not independent validation.</p>
+  </aside>
+</section>
+<section>
+  <h2>Keep a human in the loop.</h2>
+  <ol class="review-steps">
+    <li><strong>Identify the stakes.</strong> Mark claims affecting health, rights, money, security, or irreversible actions for qualified review.</li>
+    <li><strong>Open the evidence.</strong> Check the original source, exact quote, date, version, jurisdiction, and applicability. Separate facts from assumptions.</li>
+    <li><strong>Reproduce what can be tested.</strong> Recalculate totals independently; compile and test code; compare examples and edge cases against the requirements.</li>
+    <li><strong>Resolve gaps before approval.</strong> Ask for missing information, correct the draft, or escalate to a subject-matter expert. Do not promote uncertainty into fact.</li>
+    <li><strong>Approve before acting.</strong> A responsible person reviews the final output before publication, deployment, or a consequential decision.</li>
+  </ol>
+  <p>AI can assist with review, but it does not replace accountable human judgment. GitHub specifically recommends combining automated checks with human assessment of context, intent, dependencies, and AI-specific pitfalls. <a class="citation" href="#source-2" aria-label="Source 2">[2]</a></p>
+</section>
+<FurtherReading sources={sources} />

@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   output: 'static',
   outDir: './docs',
-  base: process.env.BASE_PATH || '/',
+  site: 'https://fuzioncloudmct.github.io',
+  base: process.env.BASE_PATH || '/Effective-Prompting-Guide/',
   trailingSlash: 'always',
 });
